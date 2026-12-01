@@ -28,13 +28,13 @@ Before that: automated a government vehicle-tax verification portal — scripted
 
 **Devata Smile Studio** — [devatasmilestudio.com](https://devatasmilestudio.com)
 
-Bilingual EN/ID site for a dental clinic in Bali: Next.js App Router, `next-intl`, static export on Cloudflare Pages, structured data and sitemap for SEO. I set the direction and reviewed the result; the code was mostly AI-generated, and I verified each page and the deploy by hand. This is the project that taught me the frontend — backend is still where I'm strongest.
+Website for a dental clinic in Bali: Next.js App Router, `next-intl`, static export on Cloudflare Pages, structured data and sitemap for SEO. I set the direction and reviewed the result; the code was mostly AI-generated, and I verified each page and the deploy by hand. This is the project that taught me the frontend — backend is still where I'm strongest.
 
-**Bank Statement Converter** — for accountants · *public release in progress*
+**Bank Statement Converter** — for accountants · [github.com/philipnathan/bank-statement-parser](https://github.com/philipnathan/bank-statement-parser)
 
-A desktop tool that turns bank statement PDFs from **8 Indonesian banks** (BCA, BNI, Mandiri, CIMB, Permata, Mega, Octobiz, JTrust) plus BPJS into a clean Excel workbook, so bookkeeping stops starting with manual copy-paste. Handles text-based PDFs and falls back to OCR for scanned statements.
+Started as a desktop tool; now rewritten as a Flask API that turns Indonesian bank statement PDFs (*rekening koran*) into clean JSON or an Excel workbook, so bookkeeping stops starting with manual copy-paste. Covers **12 statement layouts across 8 Indonesian banks plus BPJS**: text-layer PDFs are read with `pdfplumber`, scanned statements with Tesseract OCR.
 
-`Python` · `pdfplumber` · `PyMuPDF` · `pandas` · `Tkinter` · `PyInstaller` · CI on GitHub Actions
+`Python` · `Flask` · `pdfplumber` · `pypdfium2` · `Tesseract` · `openpyxl` · `Docker` · GitHub Actions
 
 ## 🛠️ Tech
 
