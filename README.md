@@ -26,6 +26,14 @@ Before that: automated a government vehicle-tax verification portal — scripted
 
 ## 🧩 Selected Work
 
+**market-intel** — [github.com/philipnathan/market-intel](https://github.com/philipnathan/market-intel)
+
+A monorepo of small, independent apps for personal news and market intelligence. The first one is built: `news-scraper`, a long-running Go crawler that polls RSS/Atom feeds with conditional GET, extracts the full article text, and stores it in PostgreSQL. Duplicates are impossible by construction — `UNIQUE (source_id, canonical_url)` plus `ON CONFLICT DO NOTHING` — and feed state is saved only after a clean write, so a failed batch cannot hide items behind a later `304`. Respects `robots.txt`, paces requests per host, retries only transient failures with backoff, and stops cleanly on `SIGTERM`.
+
+Each app owns one schema and is reached over internal HTTP, never by querying another app's tables. Unit tests are table-driven, integration tests run against a disposable PostgreSQL container, and `-race` plus `golangci-lint` run in a path-filtered CI workflow.
+
+`Go` · `PostgreSQL` · `pgx` · `GORM` · `goose` · `go-readability` · `testcontainers` · GitHub Actions
+
 **Devata Smile Studio** — [devatasmilestudio.com](https://devatasmilestudio.com)
 
 Website for a dental clinic in Bali: Next.js App Router, `next-intl`, static export on Cloudflare Pages, structured data and sitemap for SEO. I set the direction and reviewed the result; the code was mostly AI-generated, and I verified each page and the deploy by hand. This is the project that taught me the frontend — backend is still where I'm strongest.
